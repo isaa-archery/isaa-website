@@ -38,10 +38,6 @@ export interface SiteDocument {
   versionLabel: string; // "Adopted 12 August 2017" - always shown
 }
 
-export interface Fact {
-  label: string;
-}
-
 export interface SiteConfig {
   name: string;
   shortName: string;

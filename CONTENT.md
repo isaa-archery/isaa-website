@@ -51,7 +51,7 @@ One entry per affiliated club, kept in alphabetical order by the name students s
 | `website` | no | Full URL, if the club has one. |
 | `logo` | no | Not used yet — see §6. |
 
-**To add a club:** copy an existing entry, change every field, and place it in alphabetical order. The club count on the homepage, the facts strip and the About page updates automatically — but see the note about the word "Sixteen" in §7.
+**To add a club:** copy an existing entry, change every field, and place it in alphabetical order. The club count on the About page updates automatically — but see the note about the word "Sixteen" in §7.
 
 **To remove a club:** delete its entry.
 
@@ -98,10 +98,6 @@ One entry per PDF on the Resources page.
 | `versionLabel` | The date inside the document: `Adopted 12 August 2017`, `Last updated September 2025`. **Always shown.** |
 
 **To add or replace a document:** put the PDF in `public/pdfs/` with a plain lowercase filename (letters, numbers and hyphens only — no spaces or apostrophes), then add or update its entry here with the real size and the version date. If a newer version of an existing document is adopted, replace the file and update `versionLabel`.
-
-### `facts.json` — the three facts on the homepage
-
-Exactly what appears in the strip under the hero. `{clubCount}` is replaced by the number of clubs in `clubs.json`. Keep it to verified facts; the client has ruled out adding a founding year.
 
 ### `committee.json` — committee roles and role emails
 

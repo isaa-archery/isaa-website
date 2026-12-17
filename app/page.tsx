@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
-import { FactsStrip } from "@/components/FactsStrip";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/Button";
 import { EventItem } from "@/components/EventItem";
@@ -54,8 +53,6 @@ export default function HomePage() {
         title="Archery for students, across the island of Ireland"
         subhead="Sixteen affiliated college and university clubs, open to every skill level."
       />
-
-      <FactsStrip />
 
       <section className="section-pad" aria-labelledby="find-club">
         <div className="container-site">

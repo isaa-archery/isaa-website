@@ -1,10 +1,9 @@
 import clubsData from "@/data/clubs.json";
 import eventsData from "@/data/events.json";
 import documentsData from "@/data/documents.json";
-import factsData from "@/data/facts.json";
 import siteData from "@/data/site.json";
 import committeeData from "@/data/committee.json";
-import type { Club, CommitteeRole, Fact, ISAAEvent, SiteConfig, SiteDocument } from "@/types";
+import type { Club, CommitteeRole, ISAAEvent, SiteConfig, SiteDocument } from "@/types";
 
 // ---------------------------------------------------------------------------
 // Placeholder guard - SPEC.md §7 item 10.
@@ -44,13 +43,9 @@ export const site: SiteConfig = siteData;
 export const clubs: Club[] = clubsData;
 export const events: ISAAEvent[] = eventsData as ISAAEvent[];
 export const documents: SiteDocument[] = documentsData as SiteDocument[];
-export const facts: Fact[] = factsData;
 export const committee: CommitteeRole[] = committeeData;
 
 export const clubCount = clubs.length;
-
-/** Interpolates the live club count into copy so nobody has to keep a prose number current. */
-export const withClubCount = (s: string): string => s.replaceAll("{clubCount}", String(clubCount));
 
 /**
  * Absolute site URL for metadataBase, canonicals, the sitemap and JSON-LD.

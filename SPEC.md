@@ -3,6 +3,7 @@
 **Status:** Approved for build · v2.5 · **Target of this pass: DEMO, not launch** · Supersedes `SPEC-v1-draft.md`
 **Build window:** 24 elapsed hours ≈ **14.25 productive hours + roughly 2 hours slack**
 **Changelog**
+- **Facts strip removed (December 2026)** — a design review found it repeated the hero subhead ("Sixteen affiliated…" directly above "16 affiliated college clubs"), so it and `facts.json` were dropped. The facts-strip rows further down describe the original build.
 - **Hosting change (December 2026)** — moved from Vercel to **GitHub Pages** as a static export, so the code and the hosting sit under one ISAA-owned GitHub organisation, with no hosting account tied to a person's phone number. References to Vercel and `vercel.app` previews in §7 and §12 describe the original build; the README's *Deploy* section is current.
 - **v2.5** — this pass targets a **demo**: §12 separates a demo gate from a launch gate, the custom domain and Search Console come off the critical path, accessibility explicitly does not. The placeholder mechanism generalises to every unsupplied field, so no remaining `[VERIFY]` blocks the build. Founding year removed for good.
 - **v2.4** — About copy, hero and footer one-liner approved and locked in §14.2. Athlete Protection Officer recorded, with consequences for `/getting-started` and `/resources`.
