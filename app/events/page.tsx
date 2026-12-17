@@ -39,7 +39,7 @@ export default function EventsPage() {
               </ul>
             </>
           ) : (
-            <div className="rounded-sm border border-line bg-surface p-6 sm:p-8">
+            <div className="rounded-lg border-[1.5px] border-line bg-surface p-6 sm:p-8">
               <h2 id="upcoming" className="text-[20px]">
                 No fixtures listed yet
               </h2>

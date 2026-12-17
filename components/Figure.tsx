@@ -2,7 +2,7 @@ import Image from "next/image";
 import { asset } from "@/lib/base-path";
 
 // A photograph used large, with explicit dimensions so layout never shifts.
-// Never tinted, never rounded into a circle, never given a shadow. Optional caption
+// Never tinted. Rounded to match the cards. Optional caption
 // and photographer credit in small muted type beneath.
 
 type FigureProps = {
@@ -19,7 +19,7 @@ type FigureProps = {
 export function Figure({ src, alt, width, height, caption, credit, sizes = "(min-width: 1168px) 1120px, 100vw", className = "" }: FigureProps) {
   return (
     <figure className={`my-0 ${className}`}>
-      <Image src={asset(src)} alt={alt} width={width} height={height} sizes={sizes} className="h-auto w-full rounded-sm" />
+      <Image src={asset(src)} alt={alt} width={width} height={height} sizes={sizes} className="h-auto w-full rounded-lg" />
       {caption || credit ? (
         <figcaption className="mt-3 text-[14px] leading-snug text-ink-muted">
           {caption}

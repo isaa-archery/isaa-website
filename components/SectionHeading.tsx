@@ -1,19 +1,32 @@
-// H2 + the site's signature 3px green rule (48px wide) + optional intro.
-// `as` lets pages that already have an H1 keep a correct heading hierarchy.
+import Link from "next/link";
+
+// H2 + optional intro, with an optional "see all" link on the right on wide screens
+// (beneath on phones). `as` lets pages that already have an H1 keep a correct
+// heading hierarchy.
 
 type SectionHeadingProps = {
-  title: string;
+  title: React.ReactNode;
   intro?: React.ReactNode;
   id?: string;
   as?: "h1" | "h2";
+  action?: { href: string; label: string };
   className?: string;
 };
 
-export function SectionHeading({ title, intro, id, as: Tag = "h2", className = "" }: SectionHeadingProps) {
+export function SectionHeading({ title, intro, id, as: Tag = "h2", action, className = "" }: SectionHeadingProps) {
   return (
     <div className={`mb-8 ${className}`}>
-      <div className="mb-4 h-[3px] w-12 bg-green" aria-hidden="true" />
-      <Tag id={id}>{title}</Tag>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <Tag id={id}>{title}</Tag>
+        {action ? (
+          <Link
+            href={action.href}
+            className="inline-flex min-h-[44px] shrink-0 items-center self-start font-bold text-green underline decoration-orange decoration-2 underline-offset-[6px] transition-colors duration-[120ms] hover:text-green-dark sm:self-auto"
+          >
+            {action.label}
+          </Link>
+        ) : null}
+      </div>
       {intro ? <div className="mt-3 text-ink-muted [&_p]:max-w-[68ch]">{typeof intro === "string" ? <p>{intro}</p> : intro}</div> : null}
     </div>
   );

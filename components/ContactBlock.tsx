@@ -8,7 +8,7 @@ import { site } from "@/lib/content";
 
 export function ContactBlock({ id = "contact" }: { id?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="rounded-sm border border-line bg-surface p-6 sm:p-8">
+    <section id={id} aria-labelledby={`${id}-heading`} className="rounded-lg border-[1.5px] border-line bg-surface p-6 sm:p-8">
       <h2 id={`${id}-heading`}>Contact ISAA</h2>
       <p className="mt-3 text-ink-muted">
         Questions about a specific club go straight to that club. Every contact is in the{" "}
@@ -20,14 +20,14 @@ export function ContactBlock({ id = "contact" }: { id?: string }) {
 
       <a
         href={`mailto:${site.email}`}
-        className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-sm bg-green px-5 text-[17px] font-medium text-white transition-colors duration-[120ms] hover:bg-green-dark sm:w-auto"
+        className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-green px-6 font-display text-[17px] font-bold text-white transition-colors duration-[120ms] hover:bg-green-dark sm:w-auto"
       >
         <MailIcon />
         Email {site.email}
       </a>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <code className="select-all rounded-sm border border-line bg-paper px-3 py-2 text-[15px] text-ink">{site.email}</code>
+        <code className="select-all rounded-md border border-line bg-paper px-3 py-2 text-[15px] text-ink">{site.email}</code>
         <CopyButton text={site.email} />
       </div>
 

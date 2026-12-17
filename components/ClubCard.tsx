@@ -33,15 +33,15 @@ export function ClubCard({ club }: { club: Club }) {
   const hasContacts = present(club.email) || present(club.instagram) || present(club.website);
 
   return (
-    <li id={club.id} className="flex flex-col rounded-sm border border-line border-t-[3px] border-t-green bg-surface p-5 sm:p-6">
+    <li id={club.id} className="flex flex-col rounded-lg border-[1.5px] border-line bg-surface p-5 sm:p-6">
       <div className="flex items-start gap-4">
         {club.logo ? (
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm border border-line bg-white">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-line bg-white">
             <Image src={asset(club.logo)} alt={`${club.institution} logo`} width={32} height={32} />
           </span>
         ) : null}
         <div className="min-w-0">
-          <h2 className="text-[20px] leading-tight tracking-normal text-ink">{club.institution}</h2>
+          <h2 className="text-[22px] leading-tight tracking-[-0.02em] text-ink">{club.institution}</h2>
           {club.clubName ? <p className="mt-1 text-[15px] leading-snug text-ink-muted">{club.clubName}</p> : null}
           {club.formerName ? <p className="mt-1 text-[14px] text-ink-muted">{club.formerName}</p> : null}
         </div>

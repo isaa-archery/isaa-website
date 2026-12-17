@@ -43,12 +43,12 @@ export default function ClubsPage() {
         intro={`The ${clubCount} college and university archery clubs affiliated to ISAA, in alphabetical order. Find your institution and get in touch with the club directly.`}
       >
           <nav aria-label="Jump to club" className="mt-6">
-            <ul className="flex flex-wrap gap-x-1 gap-y-1">
+            <ul className="flex flex-wrap gap-2">
               {clubs.map((club) => (
                 <li key={club.id}>
                   <a
                     href={`#${club.id}`}
-                    className="inline-flex min-h-[40px] items-center rounded-sm px-2.5 text-[14px] font-medium text-green underline decoration-2 decoration-transparent underline-offset-4 transition-colors duration-[120ms] hover:decoration-green"
+                    className="inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-line bg-surface px-4 text-[14px] font-medium text-ink transition-colors duration-[120ms] hover:border-green hover:bg-green hover:text-white"
                   >
                     {jumpLabel(club.institution)}
                   </a>

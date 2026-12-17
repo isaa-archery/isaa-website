@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-/* Design tokens - SPEC.md §5. Colours are read from the ISAA logo, not invented. */
+/* Design tokens - SPEC.md §5 (as revised by the December 2026 "freshers" refresh).
+   Green and orange come from the ISAA logo; lime is the one added highlight colour. */
 @theme {
   --color-*: initial;
   --color-green: #015a06;
   --color-green-dark: #013d04;
-  --color-green-tint: #edf2ed;
+  --color-green-bright: #0b7a12;
+  --color-green-tint: #e3ebdf;
+  --color-lime: #d9f06b;
   --color-orange: #ff7e00;
-  --color-ink: #14181a;
-  --color-ink-muted: #5a6166;
-  --color-paper: #fbfaf7;
+  --color-ink: #13201a;
+  --color-ink-panel: #22322a;
+  --color-ink-muted: #56625b;
+  --color-paper: #f4f7f1;
   --color-surface: #ffffff;
-  --color-line: #e3e0d8;
+  --color-line: #d5ddd2;
   --color-white: #ffffff;
   --color-transparent: transparent;
 
   --font-sans: var(--font-archivo), "Archivo", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* Headings, buttons and stickers. Body copy stays in Archivo. */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", var(--font-sans);
 
   --radius-*: initial;
   --radius-sm: 4px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
 
   --shadow-*: initial;
+  /* The primary button's hard "pressable" edge, and the lift under pinned-up photos. */
+  --shadow-press: 0 4px 0 var(--color-ink);
+  --shadow-press-sm: 0 2px 0 var(--color-ink);
+  --shadow-photo: 0 10px 24px rgb(19 32 26 / 0.18);
 
   --breakpoint-*: initial;
   --breakpoint-sm: 40rem;
@@ -61,9 +74,9 @@
     }
   }
 
-  /* Sticky 64px header: anchor targets must not be hidden beneath it (WCAG 2.2 2.4.11). */
+  /* Sticky 72px header: anchor targets must not be hidden beneath it (WCAG 2.2 2.4.11). */
   [id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 88px;
   }
 
   /* Visible focus everywhere; orange outline is the one place the accent carries interaction. */
@@ -73,23 +86,25 @@
   }
 
   h1, h2, h3, h4 {
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 800;
     color: var(--color-green);
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   h1 {
-    font-size: clamp(30px, 4.5vw, 46px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1;
   }
   h2 {
-    font-size: clamp(26px, 3vw, 30px);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.05;
   }
   h3 {
-    font-size: clamp(19px, 2vw, 20px);
-    line-height: 1.3;
+    font-size: clamp(20px, 2vw, 22px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
   p {
     max-width: 68ch;

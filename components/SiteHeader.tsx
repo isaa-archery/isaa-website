@@ -2,17 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type RefCallback } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { LogoLockup } from "@/components/Logo";
 import { CloseIcon, InstagramIcon, MailIcon, MenuIcon } from "@/components/Icons";
 import { site } from "@/lib/content";
 import { NAV } from "@/lib/nav";
 
-// Sticky 64px header. Five links, no CTA button. Current page gets aria-current
-// and a 2px green underline that slides to the active link on navigation
-// (a shared bar, repositioned via transform/width - see the indicator state
-// below). Mobile: hamburger opens a full-screen panel with the same five
-// items; focus is trapped while open, Esc closes, focus returns to the toggle.
+// Sticky 72px header. Five pill links; "New to Archery" is the dark pill, because
+// the person who most needs this site is the student who has never shot. The
+// current page gets aria-current and a filled pill. Mobile: hamburger opens a
+// full-screen panel with the same five items; focus is trapped while open, Esc
+// closes, focus returns to the toggle.
+
+// The beginner's page doubles as the header's call to action, so on desktop it
+// sits last, set apart. Reordered in the data, not with CSS, so tab order matches.
+const CTA_HREF = "/getting-started";
+const DESKTOP_NAV = [...NAV.filter((i) => i.href !== CTA_HREF), ...NAV.filter((i) => i.href === CTA_HREF)];
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -24,51 +29,6 @@ export function SiteHeader() {
   const panelId = useId();
 
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const activeHref = NAV.find((item) => isCurrent(item.href))?.href;
-
-  // Desktop underline: one shared bar, slid under the active link instead of
-  // each link drawing its own border. This positions an existing DOM node
-  // directly rather than routing measurements through React state - the bar's
-  // position isn't something any page renders differently, so there is
-  // nothing here for state to synchronise, only a rect to apply.
-  const linkRefs = useRef(new Map<string, HTMLAnchorElement>());
-  const indicatorRef = useRef<HTMLSpanElement>(null);
-
-  const positionIndicator = useCallback(() => {
-    const bar = indicatorRef.current;
-    if (!bar) return;
-    const el = activeHref ? linkRefs.current.get(activeHref) : undefined;
-    if (!el) {
-      bar.style.opacity = "0";
-      return;
-    }
-    bar.style.opacity = "1";
-    bar.style.width = `${el.offsetWidth}px`;
-    bar.style.transform = `translateX(${el.offsetLeft}px)`;
-  }, [activeHref]);
-
-  // Runs before paint so the bar is already in place on first render (no
-  // slide-in from nowhere) and animates on every later reposition.
-  useLayoutEffect(() => {
-    positionIndicator();
-  }, [positionIndicator]);
-
-  useEffect(() => {
-    window.addEventListener("resize", positionIndicator);
-    // Archivo loads with font-display: swap; a late font swap can shift link
-    // widths slightly, so re-measure once webfonts are actually in.
-    document.fonts?.ready.then(positionIndicator).catch(() => {});
-    return () => window.removeEventListener("resize", positionIndicator);
-  }, [positionIndicator]);
-
-  const setLinkRef = useCallback(
-    (href: string): RefCallback<HTMLAnchorElement> =>
-      (el) => {
-        if (el) linkRefs.current.set(href, el);
-        else linkRefs.current.delete(href);
-      },
-    [],
-  );
 
   const close = useCallback(() => {
     setOpen(false);
@@ -115,27 +75,27 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="container-site flex h-16 items-center justify-between">
+      <div className="container-site flex h-[72px] items-center justify-between gap-4">
         <LogoLockup />
 
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="relative flex items-center gap-1">
-            <span
-              ref={indicatorRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-0 bg-green opacity-0 transition-[transform,width,opacity] duration-300 ease-out"
-            />
-            {NAV.map((item) => {
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {DESKTOP_NAV.map((item) => {
               const current = isCurrent(item.href);
+              const cta = item.href === CTA_HREF;
+              const tone = cta
+                ? current
+                  ? "bg-green text-white"
+                  : "bg-ink text-white hover:bg-green"
+                : current
+                  ? "bg-green-tint text-green"
+                  : "text-ink hover:bg-green-tint";
               return (
-                <li key={item.href}>
+                <li key={item.href} className={cta ? "ml-2" : undefined}>
                   <Link
-                    ref={setLinkRef(item.href)}
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={`inline-flex h-16 items-center border-b-2 border-transparent px-3 text-[15px] font-medium transition-colors duration-[120ms] ${
-                      current ? "text-green" : "text-ink hover:text-green"
-                    }`}
+                    className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-[15px] font-medium transition-colors duration-[120ms] ${tone}`}
                   >
                     {item.label}
                   </Link>
@@ -148,7 +108,7 @@ export function SiteHeader() {
         <button
           ref={toggleRef}
           type="button"
-          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-sm text-green md:hidden"
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-green hover:bg-green-tint lg:hidden"
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -162,7 +122,7 @@ export function SiteHeader() {
         id={panelId}
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-paper md:hidden"
+        className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-paper lg:hidden"
       >
         <nav aria-label="Primary" className="container-site pt-2">
           <ul className="divide-y divide-line border-b border-line">
@@ -173,10 +133,10 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={`flex min-h-[56px] items-center text-[20px] font-medium ${current ? "text-green" : "text-ink"}`}
+                    className={`flex min-h-[60px] items-center font-display text-[24px] font-bold tracking-[-0.02em] ${current ? "text-green" : "text-ink"}`}
                     onClick={() => setOpen(false)}
                   >
-                    <span className={`mr-4 h-6 w-[3px] ${current ? "bg-green" : "bg-transparent"}`} aria-hidden="true" />
+                    <span className={`mr-4 h-3 w-3 rounded-full ${current ? "bg-orange" : "bg-transparent"}`} aria-hidden="true" />
                     {item.label}
                   </Link>
                 </li>

@@ -32,9 +32,9 @@ export function LogoLockup({ onDark = false, className = "" }: { onDark?: boolea
       className={`inline-flex items-center gap-3 rounded-sm ${onDark ? "text-white" : "text-green"} ${className}`}
       aria-label="Irish Student Archery Association, home"
     >
-      <IsaaMark size={36} mono={onDark ? "white" : undefined} />
+      <IsaaMark size={40} mono={onDark ? "white" : undefined} />
       <span className="flex flex-col leading-none">
-        <span className="text-[17px] font-bold tracking-[0.02em]">ISAA</span>
+        <span className="font-display text-[24px] font-extrabold tracking-[-0.02em]">ISAA</span>
         <span className={`mt-1 text-[12px] font-medium ${onDark ? "text-white/85" : "text-ink-muted"}`}>
           Irish Student Archery Association
         </span>

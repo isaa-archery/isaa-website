@@ -28,7 +28,7 @@ export function CopyButton({ text }: { text: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-[44px] items-center rounded-sm border-[1.5px] border-green px-4 text-[15px] font-medium text-green transition-colors duration-[120ms] hover:bg-green-tint"
+        className="inline-flex min-h-[44px] items-center rounded-full border-2 border-ink px-5 text-[15px] font-medium text-ink transition-colors duration-[120ms] hover:bg-ink hover:text-white"
         aria-label={`Copy ${text} to clipboard`}
       >
         {state === "copied" ? "Copied" : state === "failed" ? "Select and copy" : "Copy address"}

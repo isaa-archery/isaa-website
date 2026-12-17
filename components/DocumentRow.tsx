@@ -12,10 +12,10 @@ export function DocumentRow({ doc }: { doc: SiteDocument }) {
     <li className="border-b border-line first:border-t">
       <a
         href={asset(doc.file)}
-        className="group flex min-h-[56px] flex-col gap-1 py-4 pr-4 pl-0 transition-colors duration-[120ms] hover:bg-green-tint sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-3"
+        className="group flex min-h-[56px] flex-col gap-1 py-4 pr-4 pl-0 transition-colors duration-[120ms] hover:bg-green-tint sm:flex-row sm:rounded-md sm:items-baseline sm:justify-between sm:gap-6 sm:px-3"
       >
         <span className="min-w-0">
-          <span className="block text-[18px] font-bold leading-snug text-green underline decoration-2 underline-offset-4 decoration-transparent transition-colors duration-[120ms] group-hover:decoration-green">
+          <span className="block font-display text-[20px] font-bold leading-snug tracking-[-0.015em] text-green underline decoration-2 underline-offset-4 decoration-transparent transition-colors duration-[120ms] group-hover:decoration-green">
             {doc.title}
           </span>
           <ContentField value={doc.description} placeholderClassName="mt-2">

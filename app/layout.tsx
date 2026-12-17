@@ -1,16 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Bricolage_Grotesque } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { OG_IMAGE, SITE_URL, site } from "@/lib/content";
 import "./globals.css";
 
-// One family: Archivo, 400/500/700, latin only, swap - SPEC.md §5.2.
+// Archivo for body copy; Bricolage Grotesque (variable, with its optical-size axis)
+// for headings, buttons and stickers. Latin only, swap - SPEC.md §5.2.
 const archivo = Archivo({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   display: "swap",
   variable: "--font-archivo",
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
 });
 
 export const metadata: Metadata = {
@@ -42,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IE" className={`${archivo.variable} h-full`}>
+    <html lang="en-IE" className={`${archivo.variable} ${bricolage.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

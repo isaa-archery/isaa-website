@@ -10,21 +10,24 @@ export function EventItem({ event, past = false, compact = false }: { event: ISA
   const d = dateBlock(event);
   return (
     <li
-      className={`grid grid-cols-[72px_1fr] gap-4 rounded-sm border border-line p-4 sm:grid-cols-[88px_1fr] sm:gap-6 sm:p-5 ${
-        past ? "bg-green-tint" : "bg-surface"
+      className={`grid grid-cols-[88px_1fr] items-start gap-4 rounded-lg border-[1.5px] p-4 sm:grid-cols-[104px_1fr] sm:gap-6 sm:p-5 ${
+        past ? "border-transparent bg-green-tint" : "border-line bg-surface"
       }`}
     >
-      <time dateTime={dateTimeAttr(event)} className="flex flex-col border-r border-line pr-3 sm:pr-4">
-        <span className={`whitespace-nowrap font-bold leading-none tracking-[-0.02em] ${d.range ? "text-[21px]" : "text-[26px]"} ${past ? "text-ink-muted" : "text-green"}`}>
+      <time
+        dateTime={dateTimeAttr(event)}
+        className={`flex flex-col rounded-md px-3 py-2.5 text-ink ${past ? "bg-white/70" : "bg-lime"}`}
+      >
+        <span className={`whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.02em] ${d.range ? "text-[22px] sm:text-[26px]" : "text-[28px] sm:text-[32px]"}`}>
           {d.day}
         </span>
-        <span className="text-meta mt-1 whitespace-nowrap uppercase text-ink-muted">{d.month}</span>
-        <span className="text-[13px] text-ink-muted">{d.year}</span>
+        <span className="mt-1 whitespace-nowrap font-display text-[15px] font-bold leading-tight">{d.month}</span>
+        <span className="text-[13px] leading-tight text-ink-muted">{d.year}</span>
       </time>
 
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h3 className={`text-[19px] leading-tight ${past ? "text-ink-muted" : "text-ink"}`}>{event.title}</h3>
+          <h3 className={`text-[22px] leading-tight ${past ? "text-ink-muted" : "text-ink"}`}>{event.title}</h3>
         </div>
         <p className="mt-1 text-[15px] text-ink-muted">{event.venue}</p>
 

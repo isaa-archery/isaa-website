@@ -14,7 +14,6 @@ export default function NotFound() {
       <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-16">
         <TargetRings className="shrink-0 text-green" size={160} />
         <div>
-          <div className="mb-4 h-[3px] w-12 bg-green" aria-hidden="true" />
           <h1>Page not found</h1>
           <p className="mt-4 text-ink-muted">That page does not exist, or it has moved. Try one of these instead.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
