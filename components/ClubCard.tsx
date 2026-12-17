@@ -57,9 +57,13 @@ export function ClubCard({ club }: { club: Club }) {
             <li className="flex flex-col items-start [&>.placeholder-chip]:my-2">
               <ContentField value={club.email}>
                 {(f) => (
-                  <a href={`mailto:${f.value}`} className={`${rowClass} break-all`}>
+                  <a href={`mailto:${f.value}`} className={`${rowClass} max-w-full`}>
                     <MailIcon size={20} className="shrink-0" />
-                    {f.value}
+                    {/* Long addresses wrap after the @ first, not mid-domain. */}
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      {f.value.split("@")[0]}@<wbr />
+                      {f.value.split("@").slice(1).join("@")}
+                    </span>
                   </a>
                 )}
               </ContentField>
