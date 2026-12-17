@@ -123,7 +123,7 @@ export function SiteHeader() {
             <span
               ref={indicatorRef}
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-0 bg-green opacity-0 transition-all duration-300 ease-out"
+              className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-0 bg-green opacity-0 transition-[transform,width,opacity] duration-300 ease-out"
             />
             {NAV.map((item) => {
               const current = isCurrent(item.href);
