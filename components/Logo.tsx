@@ -35,7 +35,7 @@ export function LogoLockup({ onDark = false, className = "" }: { onDark?: boolea
       <IsaaMark size={36} mono={onDark ? "white" : undefined} />
       <span className="flex flex-col leading-none">
         <span className="text-[17px] font-bold tracking-[0.02em]">ISAA</span>
-        <span className={`mt-1 text-[11px] font-medium uppercase tracking-[0.08em] ${onDark ? "text-white/85" : "text-ink-muted"}`}>
+        <span className={`mt-1 text-[12px] font-medium ${onDark ? "text-white/85" : "text-ink-muted"}`}>
           Irish Student Archery Association
         </span>
       </span>
