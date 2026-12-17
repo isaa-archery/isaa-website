@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/content";
 
+// Generated once at build time (static export for GitHub Pages).
+export const dynamic = "force-static";
+
 // All seven public routes.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -14,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
   ];
   return routes.map((r) => ({
-    url: `${SITE_URL}${r.path}`,
+    url: `${SITE_URL}${r.path === "/" ? "/" : `${r.path}/`}`, // trailing slash: matches the canonicals
     lastModified: now,
     changeFrequency: r.changeFrequency,
     priority: r.priority,

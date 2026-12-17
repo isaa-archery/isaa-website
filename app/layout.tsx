@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SITE_URL, site } from "@/lib/content";
+import { OG_IMAGE, SITE_URL, site } from "@/lib/content";
 import "./globals.css";
 
 // One family: Archivo, 400/500/700, latin only, swap - SPEC.md §5.2.
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_IE",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",

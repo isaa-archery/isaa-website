@@ -4,7 +4,7 @@ import { Button } from "@/components/Button";
 import { Figure } from "@/components/Figure";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
-import { committee } from "@/lib/content";
+import { OG_IMAGE, committee } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "New to Archery",
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     title: "New to Archery | ISAA",
     description: "What a first archery session at a college club involves, what it costs, and how to get started with ISAA.",
     url: "/getting-started",
+    images: [OG_IMAGE],
   },
 };
 

@@ -53,23 +53,29 @@ export const clubCount = clubs.length;
 export const withClubCount = (s: string): string => s.replaceAll("{clubCount}", String(clubCount));
 
 /**
- * Absolute site origin for metadataBase, canonicals, the sitemap and JSON-LD.
+ * Absolute site URL for metadataBase, canonicals, the sitemap and JSON-LD.
  *
- * - `NEXT_PUBLIC_SITE_URL` wins when set - set it to https://isaa.archery.ie on
- *   Vercel the day the custom domain resolves.
- * - On Vercel without it, the deployment's own *.vercel.app host is used so that
- *   Open Graph images resolve when a preview link is shared.
+ * - The GitHub Pages workflow sets `NEXT_PUBLIC_SITE_URL` to the address Pages is
+ *   actually serving: https://<org>.github.io/<repo> before the custom domain is
+ *   connected, https://isaa.archery.ie after. Shared links preview correctly either way.
  * - Anywhere else (local builds, the launch-gate check) it is the real domain.
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/$/, "");
-  const vercelHost =
-    process.env.VERCEL_ENV === "production"
-      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
-      : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
-  if (vercelHost) return `https://${vercelHost}`;
   return `https://${site.domain}`;
 }
 
 export const SITE_URL = resolveSiteUrl();
+
+/**
+ * The link-preview image (WhatsApp, Instagram DMs, etc.), 1200×630. Every page's
+ * `openGraph` must include it: a page's openGraph replaces the layout's, image and all.
+ * Relative, so it resolves against metadataBase (SITE_URL), base path included.
+ */
+export const OG_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "The ISAA mark beside the words Irish Student Archery Association: archery for third-level students across the island of Ireland",
+};

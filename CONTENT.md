@@ -9,7 +9,8 @@ If something here is unclear, email `isaawebmaster@archery.ie` — and then impr
 ## 1. How the site is built and published
 
 - The site is stored on GitHub in this repository.
-- Every time a change is saved ("committed") to the `main` branch, Vercel rebuilds and publishes the site automatically within a minute or two.
+- Every time a change is saved ("committed") to the `main` branch, GitHub rebuilds and publishes the site automatically within a few minutes. You can watch it happen on the repository's *Actions* tab: a green tick means the change is live, a red cross means it was not published (see below).
+- Before publishing, GitHub checks the site for leftover placeholders (section 2). If it finds any, the change is **not** published and the previous version stays live. Open the failed run on the *Actions* tab to see which page it found them on.
 - Nothing on the site is typed in by hand on a web page. **All content lives in files under `data/`.** Change the file, save it to GitHub, and the change is live.
 
 You can edit a file directly on GitHub in the browser: open the file, click the pencil icon, make the change, and choose *Commit changes* to `main`. That is the whole workflow.
@@ -22,10 +23,10 @@ Anything on the site that ISAA has not supplied yet is written in the data files
 "email": "[insert email here]"
 ```
 
-- On the **demo** site these appear as dashed grey boxes, so the committee can see exactly what is missing and where.
+- On the **demo** these appear as dashed grey boxes, so the committee can see exactly what is missing and where. The demo runs on the Webmaster's computer (`npm run dev`), not on the internet.
 - On the **public** site they are hidden completely — the row simply is not shown.
 
-This is controlled by one setting on Vercel called `NEXT_PUBLIC_SHOW_PLACEHOLDERS`. It is set to `true` on the demo deployment only. **Never set it on the public site.** If it is not set at all, placeholders are hidden, which is the safe default.
+This is controlled by one setting called `NEXT_PUBLIC_SHOW_PLACEHOLDERS`, which is turned on only in the Webmaster's local copy. **Never set it for the public site.** If it is not set at all, placeholders are hidden, which is the safe default.
 
 To fill in a placeholder, replace the whole bracketed text with the real value. To leave something out entirely, delete the line.
 
@@ -81,7 +82,7 @@ One entry per event. The site works out for itself which events are upcoming and
 
 The next three upcoming events also appear on the homepage. If there are no upcoming events, the homepage section disappears and the events page shows a short "fixtures are confirmed at the start of term" note instead.
 
-**The site only recalculates dates when it is rebuilt.** Vercel rebuilds on every change to `main`, so in a quiet term an event can linger in "Upcoming" for a while after it has passed. Any small edit (even to this file) triggers a rebuild — or ask the Webmaster to set up a weekly scheduled redeploy on Vercel.
+**The site only recalculates dates when it is rebuilt.** It rebuilds on every change to `main` and automatically every Monday morning, so a past event leaves "Upcoming" within a week at most. To update it straight away, open the *Actions* tab, choose *Deploy to GitHub Pages*, and press *Run workflow*.
 
 ### `documents.json` — handbooks, rules and the constitution
 
@@ -148,9 +149,9 @@ In rough order of value:
 1. All sixteen clubs have real contact details.
 2. Every `[VERIFY]` note has been answered and removed from the page files.
 3. Run the launch gate: with `NEXT_PUBLIC_SHOW_PLACEHOLDERS` **unset**, build the site and run `npm run check:launch`. It fails if any bracketed placeholder is still in the output. Do not launch on a failing check.
-4. Make sure `NEXT_PUBLIC_SHOW_PLACEHOLDERS` is not set on the production deployment on Vercel.
-5. Archery Ireland's DNS contact adds a CNAME for `isaa.archery.ie` pointing at Vercel; add the domain in the Vercel project settings.
-6. On Vercel set `NEXT_PUBLIC_SITE_URL=https://isaa.archery.ie` and redeploy, so link previews and the sitemap use the real address.
+4. In the repository's *Settings → Pages*, make sure the source is *GitHub Actions* and the latest run on the *Actions* tab has a green tick.
+5. Archery Ireland's DNS contact adds a CNAME record for `isaa.archery.ie` pointing at the organisation's `github.io` address, plus the TXT record from verifying the domain for the GitHub organisation. Step-by-step instructions are in the README, under *Custom domain*.
+6. Enter `isaa.archery.ie` as the custom domain in *Settings → Pages*, tick *Enforce HTTPS* once it is offered, and run the workflow again so link previews and the sitemap use the real address.
 7. Verify the site in Google Search Console and submit `https://isaa.archery.ie/sitemap.xml`.
 8. Click every external link and every document download once, by hand.
 9. Ask every club to link the site from its Instagram bio and its students' union society page. Sixteen relevant links in the first week matter more than anything else for search.
@@ -161,4 +162,6 @@ In rough order of value:
 - Check every club is still affiliated and its contacts still work.
 - Clear out `events.json` entries older than two years (they stop showing anyway, but the file stays tidy).
 - Check the two handbooks are still the current season's and update `versionLabel`.
-- Make sure the new Webmaster has access to GitHub and Vercel — both accounts should belong to ISAA role addresses, not to a person.
+- Make sure the new Webmaster can sign in to the ISAA GitHub account (`isaawebmaster@archery.ie`) and is an owner of the ISAA GitHub organisation, then remove the outgoing Webmaster's personal account from it. The code and the hosting both live there, so this one handover covers the whole site.
+- Hand over the GitHub two-factor recovery codes too. Keep them somewhere the committee shares, not on one person's phone.
+- GitHub pauses the Monday rebuild if nothing has changed in the repository for 60 days. If the *Actions* tab says the workflow is disabled, press *Enable workflow*.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ClubCard } from "@/components/ClubCard";
 import { PageHeader } from "@/components/PageHeader";
-import { clubCount, clubs, site } from "@/lib/content";
+import { OG_IMAGE, clubCount, clubs, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Clubs",
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     title: "Clubs | ISAA",
     description: "Contact details for every ISAA-affiliated college and university archery club across the island of Ireland.",
     url: "/clubs",
+    images: [OG_IMAGE],
   },
 };
 

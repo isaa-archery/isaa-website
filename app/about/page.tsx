@@ -4,7 +4,7 @@ import { ContactBlock } from "@/components/ContactBlock";
 import { Figure } from "@/components/Figure";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
-import { clubCount, committee } from "@/lib/content";
+import { OG_IMAGE, clubCount, committee } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     title: "About | ISAA",
     description: "What the Irish Student Archery Association is, who runs it, and how to get in touch.",
     url: "/about",
+    images: [OG_IMAGE],
   },
 };
 

@@ -1,18 +1,23 @@
 // Launch gate - SPEC.md §7 item 10 and §12.
-// Greps the built HTML for placeholder sentinels and fails if any are present.
+// Greps the exported HTML and RSC payloads for placeholder sentinels and fails if any are present.
 // Run after `next build` with NEXT_PUBLIC_SHOW_PLACEHOLDERS unset:
 //   npm run check:launch
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const root = ".next/server/app";
+// out/ is the static export: exactly the files GitHub Pages publishes.
+if (!existsSync("out")) {
+  console.error("No out/ folder - run `npm run build` first.");
+  process.exit(1);
+}
+const root = "out";
 const sentinels = ["[insert", "[VERIFY]", "[CONTENT REQUIRED]"];
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
-    else if (name.endsWith(".html")) out.push(p);
+    else if (name.endsWith(".html") || name.endsWith(".txt")) out.push(p); // .txt: RSC payloads
   }
   return out;
 }

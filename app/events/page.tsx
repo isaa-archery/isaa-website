@@ -3,7 +3,7 @@ import { EventItem } from "@/components/EventItem";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ExternalIcon } from "@/components/Icons";
-import { site } from "@/lib/content";
+import { OG_IMAGE, site } from "@/lib/content";
 import { seasonLabel, splitEvents } from "@/lib/events";
 
 export const metadata: Metadata = {
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     title: "Fixtures & Results | ISAA",
     description: "Upcoming ISAA intervarsity archery competitions and past events for student clubs across Ireland.",
     url: "/events",
+    images: [OG_IMAGE],
   },
 };
 

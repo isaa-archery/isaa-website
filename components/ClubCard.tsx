@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/base-path";
 import type { Club } from "@/types";
 import { ContentField } from "@/components/Placeholder";
 import { ExternalIcon, InstagramIcon, MailIcon } from "@/components/Icons";
@@ -36,7 +37,7 @@ export function ClubCard({ club }: { club: Club }) {
       <div className="flex items-start gap-4">
         {club.logo ? (
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm border border-line bg-white">
-            <Image src={club.logo} alt={`${club.institution} logo`} width={32} height={32} />
+            <Image src={asset(club.logo)} alt={`${club.institution} logo`} width={32} height={32} />
           </span>
         ) : null}
         <div className="min-w-0">

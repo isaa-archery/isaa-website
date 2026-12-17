@@ -1,4 +1,5 @@
 import type { SiteDocument } from "@/types";
+import { asset } from "@/lib/base-path";
 import { ContentField } from "@/components/Placeholder";
 
 // Title · one line on who it is for · format, size and version date · the whole row
@@ -10,7 +11,7 @@ export function DocumentRow({ doc }: { doc: SiteDocument }) {
   return (
     <li className="border-b border-line first:border-t">
       <a
-        href={doc.file}
+        href={asset(doc.file)}
         className="group flex min-h-[56px] flex-col gap-1 py-4 pr-4 pl-0 transition-colors duration-[120ms] hover:bg-green-tint sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-3"
       >
         <span className="min-w-0">

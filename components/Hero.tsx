@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/base-path";
 import { Button } from "@/components/Button";
 
 // Photo-led hero under a solid ISAA-green scrim - a brand panel that happens to
@@ -15,7 +16,7 @@ export function Hero({ title, subhead, supporting }: HeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-green text-white" aria-labelledby="hero-heading">
       <Image
-        src="/photos/hero-full-draw.webp"
+        src={asset("/photos/hero-full-draw.webp")}
         alt="An archer at full draw during an ISAA indoor intervarsity, with targets in the background"
         fill
         priority

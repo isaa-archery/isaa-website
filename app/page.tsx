@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/Button";
 import { EventItem } from "@/components/EventItem";
 import { ContentField } from "@/components/Placeholder";
-import { SITE_URL, clubs, site } from "@/lib/content";
+import { OG_IMAGE, SITE_URL, clubs, site } from "@/lib/content";
 import { splitEvents } from "@/lib/events";
 
 export const metadata: Metadata = {
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     title: `${site.name} | University Archery Clubs in Ireland`,
     description: "Find your college or university archery club, see upcoming intervarsities and get started with ISAA.",
     url: "/",
+    images: [OG_IMAGE],
   },
 };
 

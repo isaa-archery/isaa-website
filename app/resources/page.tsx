@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DocumentRow } from "@/components/DocumentRow";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
-import { documents } from "@/lib/content";
+import { OG_IMAGE, documents } from "@/lib/content";
 import type { DocumentGroup } from "@/types";
 
 export const metadata: Metadata = {
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: "Resources | ISAA",
     description: "ISAA intervarsity handbooks, the Rulebook and the Constitution, with version dates.",
     url: "/resources",
+    images: [OG_IMAGE],
   },
 };
 
