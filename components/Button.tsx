@@ -20,7 +20,7 @@ const styles = {
     secondary: "border-[1.5px] border-green text-green hover:bg-green-tint",
   },
   dark: {
-    primary: "bg-white text-green hover:bg-[#e6e6e6]",
+    primary: "bg-white text-green hover:bg-green-tint",
     secondary: "border-[1.5px] border-white text-white hover:bg-white/10",
   },
 };
