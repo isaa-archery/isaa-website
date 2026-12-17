@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   },
 };
 
-// Three steps in plain type: a number and a heading each. The detail lives on
-// /getting-started, which the button under the steps links to.
+// Three steps in plain type: a number and a heading each, the heading linking to
+// the page that covers that step.
 const STEPS = [
-  { title: "Find your college's club" },
-  { title: "Go to a beginners' session" },
-  { title: "Shoot at an intervarsity" },
+  { title: "Find your college's club", href: "/clubs" },
+  { title: "Go to a beginners' session", href: "/getting-started" },
+  { title: "Shoot at an intervarsity", href: "/events" },
 ];
 
 export default function HomePage() {
@@ -111,9 +111,14 @@ export default function HomePage() {
                 <span className="text-[32px] font-bold leading-none text-green" aria-hidden="true">
                   {i + 1}
                 </span>
-                <h3 className="mt-3 text-ink">
-                  <span className="sr-only">Step {i + 1}: </span>
-                  {step.title}
+                <h3 className="mt-3">
+                  <Link
+                    href={step.href}
+                    className="inline-flex min-h-[44px] items-center text-green underline decoration-2 underline-offset-4 decoration-transparent transition-colors duration-[120ms] hover:decoration-green"
+                  >
+                    <span className="sr-only">Step {i + 1}: </span>
+                    {step.title}
+                  </Link>
                 </h3>
               </li>
             ))}
