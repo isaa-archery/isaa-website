@@ -1,10 +1,9 @@
 import type { ISAAEvent } from "@/types";
-import { Tag } from "@/components/Tag";
 import { ExternalIcon } from "@/components/Icons";
 import { ContentField } from "@/components/Placeholder";
 import { dateBlock, dateTimeAttr, externalHost, formatDate } from "@/lib/events";
 
-// Date block · title · type tag · venue · description · entry deadline · external link.
+// Date block · title · venue · description · entry deadline · external link.
 // No registration of any kind is built - the entry link goes wherever ISAA already uses.
 
 export function EventItem({ event, past = false, compact = false }: { event: ISAAEvent; past?: boolean; compact?: boolean }) {
@@ -26,7 +25,6 @@ export function EventItem({ event, past = false, compact = false }: { event: ISA
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h3 className={`text-[19px] leading-tight ${past ? "text-ink-muted" : "text-ink"}`}>{event.title}</h3>
-          <Tag type={event.type} />
         </div>
         <p className="mt-1 text-[15px] text-ink-muted">{event.venue}</p>
 

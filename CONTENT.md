@@ -74,7 +74,7 @@ One entry per event. The site works out for itself which events are upcoming and
 }
 ```
 
-- `type` must be one of: `competition`, `social`, `agm`, `training`.
+- `type` must be one of: `competition`, `social`, `agm`, `training`. It is not shown on the site at the moment, since every listed event is a competition, but keep it filled in.
 - Dates are written year-month-day: `2026-11-14`.
 - `endDate`, `description`, `entryDeadline`, `entryUrl` and `resultsUrl` are all optional — leave out what you do not have.
 - The entry link goes to whatever ISAA already uses (a Google Form, a club page). The site does not take entries itself.
@@ -91,7 +91,7 @@ One entry per PDF on the Resources page.
 | Field | What it is |
 |---|---|
 | `title` | As it should appear. |
-| `description` | One line on who it is for and what it covers. |
+| `description` | Optional. One line on who it is for and what it covers. Leave it out and the row shows the title, date and size only. |
 | `group` | `competing` or `governance`. |
 | `file` | Path to the PDF inside `public/pdfs/`, e.g. `/pdfs/isaa-rulebook-2017.pdf`. |
 | `sizeLabel` | The real file size, e.g. `PDF · 342KB`. Check it — do not guess. |
@@ -137,12 +137,11 @@ Not used yet, by decision. The card is designed for them: put a square logo at `
 
 In rough order of value:
 
-1. **Every club's email and Instagram** (`clubs.json`) — the single most useful thing on the site. Until all sixteen are in, the site must not go to the public domain.
-2. **A confirmed fixture list** (`events.json`).
-3. **One-line descriptions** for the four documents (`documents.json`) and for each club (`clubs.json`).
-4. **Answers to the `[VERIFY]` notes** visible on the demo: beginner kit, costs, the safeguarding wording on New to Archery, the Archery Ireland sentence and the "never picked up a bow" sentence on About, whether the 2017 Constitution and Rulebook have been amended since, whether a safeguarding policy document exists, and the privacy wording.
-5. **The word "Sixteen"** in the homepage hero subhead (`app/page.tsx`) is typed as a word because a sentence cannot start with a numeral. When the club count changes, change that word.
-6. **A proper vector logo.** The current one is traced from a raster; it is fine on screen but a redrawn version would be cleaner.
+1. **A confirmed fixture list** (`events.json`).
+2. **The committee's yes to the privacy wording**, the one `[VERIFY]` note still on the demo (`app/privacy/page.tsx`).
+3. **Every club's Instagram link** (`clubs.json`). Planned for a later version, not needed for launch: the placeholders stay in the file and are hidden on the public site, so each club card shows its email until its Instagram link is added. All sixteen club emails are already in.
+4. **The word "Sixteen"** in the homepage hero subhead (`app/page.tsx`) is typed as a word because a sentence cannot start with a numeral. When the club count changes, change that word.
+5. **A proper vector logo.** The current one is traced from a raster; it is fine on screen but a redrawn version would be cleaner.
 
 ## 8. Going live on isaa.archery.ie — the launch checklist
 

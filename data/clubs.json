@@ -3,7 +3,6 @@
     "id": "atu-galway",
     "institution": "ATU Galway",
     "clubName": "Atlantic Technological University",
-    "description": "[insert one-line description]",
     "email": "gmit.archers@gmail.com",
     "instagram": "[insert Instagram link here]"
   },
@@ -11,7 +10,6 @@
     "id": "atu-mayo",
     "institution": "ATU Mayo",
     "clubName": "Atlantic Technological University",
-    "description": "[insert one-line description]",
     "email": "mayoarchery@galwaymayo.atusulife.ie",
     "instagram": "[insert Instagram link here]"
   },
@@ -19,35 +17,30 @@
     "id": "atu-sligo",
     "institution": "ATU Sligo",
     "clubName": "Atlantic Technological University",
-    "description": "[insert one-line description]",
     "email": "archery@sligo.atusulife.ie",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "dcu",
     "institution": "Dublin City University",
-    "description": "[insert one-line description]",
     "email": "secretary.dcuac@gmail.com",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "mu",
     "institution": "Maynooth University",
-    "description": "[insert one-line description]",
     "email": "archery@mulife.ie",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "nci",
     "institution": "National College of Ireland",
-    "description": "[insert one-line description]",
     "email": "nci.archers@gmail.com",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "qub",
     "institution": "Queen's University Belfast",
-    "description": "[insert one-line description]",
     "email": "archery@qub.ac.uk",
     "instagram": "[insert Instagram link here]"
   },
@@ -55,14 +48,12 @@
     "id": "rcsi",
     "institution": "RCSI",
     "clubName": "RCSI University of Medicine and Health Sciences",
-    "description": "[insert one-line description]",
     "email": "archery@rcsi.ie",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "setu",
     "institution": "South East Technological University",
-    "description": "[insert one-line description]",
     "email": "ARCHERY.cw@setu.ie",
     "instagram": "[insert Instagram link here]"
   },
@@ -70,7 +61,6 @@
     "id": "tcd",
     "institution": "Trinity College Dublin",
     "clubName": "Dublin University Archery Club",
-    "description": "[insert one-line description]",
     "email": "archery@tcd.ie",
     "instagram": "[insert Instagram link here]"
   },
@@ -78,42 +68,36 @@
     "id": "tud",
     "institution": "TU Dublin",
     "clubName": "Technological University Dublin",
-    "description": "[insert one-line description]",
     "email": "archery@tudublin.ie",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "ucc",
     "institution": "University College Cork",
-    "description": "[insert one-line description]",
     "email": "archery@uccclubs.ie",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "ucd",
     "institution": "University College Dublin",
-    "description": "[insert one-line description]",
     "email": "archery@ucd.ie",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "galway",
     "institution": "University of Galway",
-    "description": "[insert one-line description]",
     "email": "archery@clubs.universityofgalway.ie",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "ul",
     "institution": "University of Limerick",
-    "description": "[insert one-line description]",
     "email": "ularchery@gmail.com",
     "instagram": "[insert Instagram link here]"
   },
   {
     "id": "ulster",
     "institution": "Ulster University",
-    "description": "[insert one-line description]",
     "email": "jordanstownarchery@gmail.com",
     "instagram": "[insert Instagram link here]"
   }

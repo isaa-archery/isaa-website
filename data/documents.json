@@ -1,7 +1,6 @@
 [
   {
     "title": "Beginner Archer's Intervarsity Competition Handbook 2025",
-    "description": "[insert brief about what it covers etc.]",
     "group": "competing",
     "file": "/pdfs/beginner-intervarsity-handbook-2025.pdf",
     "sizeLabel": "PDF · 4.5MB",
@@ -9,7 +8,6 @@
   },
   {
     "title": "Indoor and Outdoor Intervarsity Competition Handbook",
-    "description": "[insert brief description]",
     "group": "competing",
     "file": "/pdfs/intervarsity-handbook-indoor-outdoor-2025.pdf",
     "sizeLabel": "PDF · 5.3MB",
@@ -17,7 +15,6 @@
   },
   {
     "title": "ISAA Rulebook",
-    "description": "[insert brief description]",
     "group": "competing",
     "file": "/pdfs/isaa-rulebook-2017.pdf",
     "sizeLabel": "PDF · 342KB",
@@ -25,7 +22,6 @@
   },
   {
     "title": "ISAA Constitution",
-    "description": "[insert brief description]",
     "group": "governance",
     "file": "/pdfs/isaa-constitution-2017.pdf",
     "sizeLabel": "PDF · 592KB",

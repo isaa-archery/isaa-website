@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "id": "halloween-shoot-2026",
+    "title": "Halloween Shoot",
+    "type": "competition",
+    "startDate": "2026-10-17",
+    "venue": "Maynooth University"
+  },
+  {
+    "id": "campanile-cup-2026",
+    "title": "Campanile Cup",
+    "type": "competition",
+    "startDate": "2026-10-24",
+    "endDate": "2026-10-25",
+    "venue": "Trinity College Dublin"
+  },
+  {
+    "id": "iv1-2026",
+    "title": "IV 1",
+    "type": "competition",
+    "startDate": "2026-11-14",
+    "endDate": "2026-11-15",
+    "venue": "University College Dublin"
+  },
+  {
+    "id": "student-open-2026",
+    "title": "Student Open",
+    "type": "competition",
+    "startDate": "2026-11-21",
+    "endDate": "2026-11-22",
+    "venue": "University of Galway"
+  },
+  {
+    "id": "iv2-2026",
+    "title": "IV 2",
+    "type": "competition",
+    "startDate": "2026-11-28",
+    "endDate": "2026-11-29",
+    "venue": "South East Technological University"
+  },
+  {
+    "id": "national-student-indoor-2027",
+    "title": "National Student Indoor Championship",
+    "type": "competition",
+    "startDate": "2027-02-13",
+    "endDate": "2027-02-14",
+    "venue": "University College Cork"
+  },
+  {
+    "id": "iv3-2027",
+    "title": "IV 3",
+    "type": "competition",
+    "startDate": "2027-02-27",
+    "venue": "Dublin City University"
+  },
+  {
+    "id": "iv4-2027",
+    "title": "IV 4",
+    "type": "competition",
+    "startDate": "2027-03-06",
+    "endDate": "2027-03-07",
+    "venue": "University of Limerick"
+  },
+  {
+    "id": "iv-final-2027",
+    "title": "IV Final",
+    "type": "competition",
+    "startDate": "2027-03-13",
+    "endDate": "2027-03-14",
+    "venue": "University of Galway"
+  }
+]

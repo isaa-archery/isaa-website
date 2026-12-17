@@ -5,7 +5,6 @@ import { FactsStrip } from "@/components/FactsStrip";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/Button";
 import { EventItem } from "@/components/EventItem";
-import { ContentField } from "@/components/Placeholder";
 import { OG_IMAGE, SITE_URL, clubs, site } from "@/lib/content";
 import { splitEvents } from "@/lib/events";
 
@@ -22,11 +21,12 @@ export const metadata: Metadata = {
   },
 };
 
-// Three steps in plain type. The paragraphs are committee copy still to come.
+// Three steps in plain type: a number and a heading each. The detail lives on
+// /getting-started, which the button under the steps links to.
 const STEPS = [
-  { title: "Find your college's club", body: "[insert one short paragraph: how to find and contact your club]" },
-  { title: "Go to a beginners' session", body: "[insert one short paragraph: what a first session is like]" },
-  { title: "Shoot at an intervarsity", body: "[insert one short paragraph: entering your first ISAA competition]" },
+  { title: "Find your college's club" },
+  { title: "Go to a beginners' session" },
+  { title: "Shoot at an intervarsity" },
 ];
 
 export default function HomePage() {
@@ -118,9 +118,6 @@ export default function HomePage() {
                   <span className="sr-only">Step {i + 1}: </span>
                   {step.title}
                 </h3>
-                <ContentField value={step.body} placeholderClassName="mt-2 self-start">
-                  {(f) => <p className="mt-2 text-[15px] leading-relaxed">{f.value}</p>}
-                </ContentField>
               </li>
             ))}
           </ol>
