@@ -32,7 +32,7 @@ export function SiteFooter() {
           <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-1">
             {[...NAV, { href: "/privacy", label: "Privacy" }].map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-[40px] items-center text-[15px] font-medium text-ink hover:text-green">
+                <Link href={item.href} className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-ink hover:text-green">
                   {item.label}
                 </Link>
               </li>
