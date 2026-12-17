@@ -22,7 +22,7 @@ export function DocumentRow({ doc }: { doc: SiteDocument }) {
             {(f) => <span className="mt-1 block text-[15px] leading-relaxed text-ink">{f.value}</span>}
           </ContentField>
         </span>
-        <span className="text-meta shrink-0 whitespace-nowrap text-ink-muted sm:text-right">
+        <span className="text-meta shrink-0 whitespace-nowrap tracking-normal text-ink-muted sm:text-right">
           <span className="block">{doc.versionLabel}</span>
           <span className="block">{doc.sizeLabel}</span>
         </span>
