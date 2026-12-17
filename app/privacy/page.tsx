@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { VerifyNote } from "@/components/Placeholder";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -33,9 +32,6 @@ export default function PrivacyPage() {
               {site.email}
             </a>
             .
-          </p>
-          <p className="mt-5">
-            <VerifyNote>committee to confirm this wording before the public launch</VerifyNote>
           </p>
         </div>
       </div>
