@@ -117,7 +117,7 @@ export default function HomePage() {
 
       <section className="pb-16 md:pb-24" aria-labelledby="getting-involved">
         <div className="container-site">
-          <div className="grid items-center gap-8 rounded-xl bg-green-dark p-6 text-white sm:p-10 md:grid-cols-2 md:gap-10 md:p-14">
+          <div className="grid items-center gap-8 rounded-xl bg-green-dark p-6 text-white sm:p-10 lg:grid-cols-2 lg:gap-10 lg:p-14">
             <h2 id="getting-involved" className="text-[clamp(30px,4vw,48px)] text-white">
               Never picked up a bow? Good.
             </h2>
