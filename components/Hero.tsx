@@ -62,7 +62,7 @@ export function Hero({ title, subhead }: HeroProps) {
             ))}
             <path d="M97 100h6M100 97v6" stroke="#13201a" strokeWidth="0.6" />
           </svg>
-          <figure className={`${print} top-0 right-1 h-[50%] w-[48%] rotate-3 animate-pin-in md:right-0`}>
+          <figure className={`${print} top-0 right-1 h-[50%] w-[48%] rotate-3 animate-pin-in motion-reduce:animate-none md:right-0`}>
             <span className="relative block h-full w-full overflow-hidden">
               <Image
                 src={asset("/photos/hero-full-draw.webp")}
@@ -76,7 +76,7 @@ export function Hero({ title, subhead }: HeroProps) {
             <figcaption className={caption}>Halloween Shoot</figcaption>
           </figure>
 
-          <figure className={`${print} bottom-0 left-1 z-10 h-[38%] w-[48%] -rotate-4 animate-pin-in [animation-delay:180ms] md:left-0`}>
+          <figure className={`${print} bottom-0 left-1 z-10 h-[38%] w-[48%] -rotate-4 animate-pin-in [animation-delay:180ms] motion-reduce:animate-none md:left-0`}>
             <span className="relative block h-full w-full overflow-hidden">
               <Image
                 src={asset("/photos/about-squad.webp")}
@@ -91,7 +91,7 @@ export function Hero({ title, subhead }: HeroProps) {
 
           <div
             aria-hidden="true"
-            className="absolute top-2 left-2 z-20 grid h-24 w-24 -rotate-10 animate-stamp [animation-delay:700ms] place-items-center rounded-full bg-lime p-3 text-center font-display text-[14px] leading-[1.05] font-extrabold text-ink md:top-0 md:left-0 md:h-32 md:w-32 md:text-[17px]"
+            className="absolute top-2 left-2 z-20 grid h-24 w-24 -rotate-10 animate-stamp [animation-delay:700ms] motion-reduce:animate-none place-items-center rounded-full bg-lime p-3 text-center font-display text-[14px] leading-[1.05] font-extrabold text-ink md:top-0 md:left-0 md:h-32 md:w-32 md:text-[17px]"
           >
             No experience needed
           </div>
