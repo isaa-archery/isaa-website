@@ -75,13 +75,18 @@ export default function HomePage() {
         <section className="pb-14 md:pb-20" aria-labelledby="whats-on">
           <div className="container-site">
             <SectionHeading display id="whats-on" title="What's on" action={{ href: "/events", label: "All fixtures" }} />
-            {/* The next event matters most, so it is the big one; the two after it are rows. */}
+            {/* The next event matters most, so it is the big one; the two after it are rows.
+                Each links to its own entry on /events. */}
             <ul className="grid gap-4 md:grid-cols-[1.25fr_1fr] md:gap-5">
               {next.map((event, i) => {
                 const d = dateBlock(event);
                 if (i === 0) {
                   return (
-                    <li key={event.id} className="flex flex-col rounded-xl bg-green p-6 text-white sm:p-8 md:row-span-2 md:p-10">
+                    <li key={event.id} className="flex md:row-span-2">
+                      <Link
+                        href={`/events#${event.id}`}
+                        className="flex flex-1 flex-col rounded-xl bg-green p-6 text-white transition-colors duration-[120ms] hover:bg-green-dark sm:p-8 md:p-10"
+                      >
                       <time
                         dateTime={dateTimeAttr(event)}
                         className="inline-flex items-baseline gap-2 self-start rounded-md bg-lime px-4 py-2.5 font-display text-ink"
@@ -91,11 +96,16 @@ export default function HomePage() {
                       </time>
                       <h3 className="mt-6 text-[30px] leading-[1.05] text-white md:mt-auto md:pt-10 md:text-[36px]">{event.title}</h3>
                       <p className="mt-2 text-[18px] text-white/85">{event.venue}</p>
+                      </Link>
                     </li>
                   );
                 }
                 return (
-                  <li key={event.id} className="flex items-center gap-5 rounded-xl border-[1.5px] border-line bg-surface p-5 sm:p-6">
+                  <li key={event.id} className="flex">
+                    <Link
+                      href={`/events#${event.id}`}
+                      className="flex flex-1 items-center gap-5 rounded-xl border-[1.5px] border-line bg-surface p-5 transition-colors duration-[120ms] hover:border-green sm:p-6"
+                    >
                     <time
                       dateTime={dateTimeAttr(event)}
                       className="flex w-[84px] shrink-0 flex-col font-display leading-none text-green"
@@ -107,6 +117,7 @@ export default function HomePage() {
                       <h3 className="text-[24px] leading-[1.1] text-ink">{event.title}</h3>
                       <p className="mt-1 text-[16px] text-ink-muted">{event.venue}</p>
                     </div>
+                    </Link>
                   </li>
                 );
               })}

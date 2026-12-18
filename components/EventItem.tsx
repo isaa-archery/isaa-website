@@ -10,6 +10,7 @@ export function EventItem({ event, past = false, compact = false }: { event: ISA
   const d = dateBlock(event);
   return (
     <li
+      id={event.id}
       className={`grid grid-cols-[88px_1fr] items-start gap-4 rounded-lg border-[1.5px] p-4 sm:grid-cols-[104px_1fr] sm:gap-6 sm:p-5 ${
         past ? "border-transparent bg-green-tint" : "border-line bg-surface"
       }`}

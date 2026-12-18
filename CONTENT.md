@@ -113,12 +113,12 @@ Longer copy — the About paragraphs, the New to Archery page, the FAQs, the pri
 
 ## 5. Photographs
 
-Three photographs are used, deliberately large, one per slot:
+Three photographs are used:
 
 | Slot | File | What works here |
 |---|---|---|
-| Homepage hero | `public/photos/hero-full-draw.webp` (1600×900) | An action shot, subject on the right. It sits under a strong green tint, so contrast matters more than colour. |
-| About | `public/photos/about-squad.webp` (1600×900) | A squad or event photo that shows a real competition. |
+| Homepage hero | `public/photos/hero-full-draw.webp` (1600×900) | An action shot, shown untinted as the larger pinned-up print beside the target face (caption "Halloween Shoot"). The print crops it to portrait, so the archer needs to sit in the left-centre of the frame. |
+| About | `public/photos/about-squad.webp` (1600×900) | A squad or event photo that shows a real competition. Also the smaller homepage print (caption "#firstcampanile"). |
 | New to Archery | `public/photos/beginners-club-kit.webp` (1600×1067) | Ordinary students in club kit — peers, not athletes. |
 
 The current three are placeholders due for replacement. To swap one, a developer runs `npm run assets:photos` after editing `scripts/prep-photos.mjs` to point at the new original — that resizes it, strips camera metadata and keeps it under the size budget (hero ≤180KB, others ≤120KB). Keep the same filename and dimensions and nothing else needs to change.
