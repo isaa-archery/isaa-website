@@ -45,14 +45,14 @@ export function Hero({ title, subhead, clubCount }: HeroProps) {
             <span className="relative block h-full w-full overflow-hidden">
               <Image
                 src={asset("/photos/hero-full-draw.webp")}
-                alt="An archer at full draw during an ISAA indoor intervarsity, with targets in the background"
+                alt="An archer in a costume hat at full draw during the ISAA Halloween Shoot, with targets in the background"
                 fill
                 priority
                 sizes="(min-width: 768px) 360px, 60vw"
                 className="object-cover object-[30%_35%]"
               />
             </span>
-            <figcaption className={caption}>Full draw at an IV</figcaption>
+            <figcaption className={caption}>Halloween Shoot</figcaption>
           </figure>
 
           <figure className={`${print} bottom-0 left-1 z-10 h-[150px] w-[52%] -rotate-4 md:left-0 md:h-[250px] md:w-[min(300px,64%)]`}>
@@ -65,7 +65,7 @@ export function Hero({ title, subhead, clubCount }: HeroProps) {
                 className="object-cover object-center"
               />
             </span>
-            <figcaption className={caption}>The squad</figcaption>
+            <figcaption className={caption}>#firstcampanile</figcaption>
           </figure>
 
           <div
