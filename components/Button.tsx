@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ExternalIcon } from "@/components/Icons";
 
 // Pill buttons in the display face. Primary = orange with ink text and a hard ink
-// edge that presses down on hover; secondary = 2px ink outline that fills on hover.
+// edge that presses down on hover and all the way when pressed; secondary = 2px ink outline that fills on hover.
 // On dark panels the outline turns white. 48px minimum height; focus is the global
 // orange ring.
 
@@ -17,8 +17,8 @@ type ButtonProps = {
 
 const styles = {
   light: {
-    primary: "bg-orange text-ink shadow-press hover:translate-y-[2px] hover:shadow-press-sm",
-    secondary: "border-2 border-ink text-ink hover:bg-ink hover:text-white",
+    primary: "bg-orange text-ink shadow-press hover:translate-y-[2px] hover:shadow-press-sm active:translate-y-[4px] active:shadow-none",
+    secondary: "border-2 border-ink text-ink hover:bg-ink hover:text-white active:border-green-dark active:bg-green-dark active:text-white",
   },
   dark: {
     primary: "bg-orange text-ink hover:bg-lime",
