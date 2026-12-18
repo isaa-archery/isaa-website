@@ -53,7 +53,6 @@ export default function HomePage() {
           </>
         }
         subhead="Sixteen affiliated college and university clubs, open to every skill level."
-        clubCount={clubs.length}
       />
 
       <section className="pb-14 md:pb-20" aria-labelledby="find-club">
@@ -80,24 +79,38 @@ export default function HomePage() {
         <section className="pb-14 md:pb-20" aria-labelledby="whats-on">
           <div className="container-site">
             <SectionHeading id="whats-on" title="What's on" action={{ href: "/events", label: "All fixtures" }} />
-            <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+            {/* The next event matters most, so it is the big one; the two after it are rows. */}
+            <ul className="grid gap-4 md:grid-cols-[1.25fr_1fr] md:gap-5">
               {next.map((event, i) => {
                 const d = dateBlock(event);
-                const lead = i === 0;
+                if (i === 0) {
+                  return (
+                    <li key={event.id} className="flex flex-col rounded-xl bg-green p-6 text-white sm:p-8 md:row-span-2 md:p-10">
+                      <time
+                        dateTime={dateTimeAttr(event)}
+                        className="inline-flex items-baseline gap-2 self-start rounded-md bg-lime px-4 py-2.5 font-display text-ink"
+                      >
+                        <span className="text-[36px] leading-none font-extrabold tracking-[-0.02em] md:text-[48px]">{d.day}</span>
+                        <span className="text-[21px] font-bold">{d.month}</span>
+                      </time>
+                      <h3 className="mt-6 text-[30px] leading-[1.05] text-white md:mt-auto md:pt-10 md:text-[36px]">{event.title}</h3>
+                      <p className="mt-2 text-[18px] text-white/85">{event.venue}</p>
+                    </li>
+                  );
+                }
                 return (
-                  <li
-                    key={event.id}
-                    className={`rounded-lg border-[1.5px] p-6 ${lead ? "border-green bg-green text-white" : "border-line bg-surface text-ink"}`}
-                  >
+                  <li key={event.id} className="flex items-center gap-5 rounded-xl border-[1.5px] border-line bg-surface p-5 sm:p-6">
                     <time
                       dateTime={dateTimeAttr(event)}
-                      className="inline-flex items-baseline gap-1.5 rounded-md bg-lime px-3.5 py-2 font-display text-ink"
+                      className="flex w-[84px] shrink-0 flex-col font-display leading-none text-green"
                     >
-                      <span className="text-[30px] leading-none font-extrabold tracking-[-0.02em]">{d.day}</span>
-                      <span className="text-[16px] font-bold">{d.month}</span>
+                      <span className="text-[30px] font-extrabold tracking-[-0.02em]">{d.day}</span>
+                      <span className="mt-1 text-[16px] font-bold text-ink">{d.month}</span>
                     </time>
-                    <h3 className={`mt-5 text-[24px] leading-[1.1] ${lead ? "text-white" : "text-ink"}`}>{event.title}</h3>
-                    <p className={`mt-1.5 text-[15px] ${lead ? "text-white/85" : "text-ink-muted"}`}>{event.venue}</p>
+                    <div className="min-w-0">
+                      <h3 className="text-[24px] leading-[1.1] text-ink">{event.title}</h3>
+                      <p className="mt-1 text-[16px] text-ink-muted">{event.venue}</p>
+                    </div>
                   </li>
                 );
               })}

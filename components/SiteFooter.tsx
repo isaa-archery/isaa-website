@@ -41,7 +41,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="text-meta font-sans font-medium tracking-[0.06em] uppercase text-ink-muted">Contact</h2>
+          <h2 className="font-sans text-[16px] font-medium tracking-normal text-ink-muted">Contact</h2>
           <a
             href={`mailto:${site.email}`}
             className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium text-green hover:text-green-dark"
