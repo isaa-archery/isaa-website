@@ -54,7 +54,7 @@ export default function HomePage() {
       <section className="pb-14 md:pb-20" aria-labelledby="find-club">
         <div className="container-site">
           <div className="rounded-xl bg-surface p-6 sm:p-8 md:p-12">
-            <SectionHeading id="find-club" title="Find your club" action={{ href: "/clubs", label: "See all clubs" }} />
+            <SectionHeading display id="find-club" title="Find your club" action={{ href: "/clubs", label: "See all clubs" }} />
             <ul className="flex flex-wrap gap-2.5">
               {clubs.map((club) => (
                 <li key={club.id}>
@@ -74,7 +74,7 @@ export default function HomePage() {
       {next.length > 0 ? (
         <section className="pb-14 md:pb-20" aria-labelledby="whats-on">
           <div className="container-site">
-            <SectionHeading id="whats-on" title="What's on" action={{ href: "/events", label: "All fixtures" }} />
+            <SectionHeading display id="whats-on" title="What's on" action={{ href: "/events", label: "All fixtures" }} />
             {/* The next event matters most, so it is the big one; the two after it are rows. */}
             <ul className="grid gap-4 md:grid-cols-[1.25fr_1fr] md:gap-5">
               {next.map((event, i) => {
@@ -118,7 +118,7 @@ export default function HomePage() {
       <section className="pb-16 md:pb-24" aria-labelledby="getting-involved">
         <div className="container-site">
           <div className="grid items-center gap-8 rounded-xl bg-green-dark p-6 text-white sm:p-10 md:grid-cols-2 md:gap-10 md:p-14">
-            <h2 id="getting-involved" className="text-white">
+            <h2 id="getting-involved" className="text-[clamp(30px,4vw,48px)] text-white">
               Never picked up a bow? Good.
             </h2>
             <ol className="grid gap-3">

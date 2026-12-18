@@ -10,14 +10,18 @@ type SectionHeadingProps = {
   id?: string;
   as?: "h1" | "h2";
   action?: { href: string; label: string };
+  /** Homepage size (48px): a section heading with no page title above it. */
+  display?: boolean;
   className?: string;
 };
 
-export function SectionHeading({ title, intro, id, as: Tag = "h2", action, className = "" }: SectionHeadingProps) {
+export function SectionHeading({ title, intro, id, as: Tag = "h2", action, display = false, className = "" }: SectionHeadingProps) {
   return (
     <div className={`mb-8 ${className}`}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-        <Tag id={id}>{title}</Tag>
+        <Tag id={id} className={display ? "text-[clamp(30px,4vw,48px)]" : undefined}>
+          {title}
+        </Tag>
         {action ? (
           <Link
             href={action.href}

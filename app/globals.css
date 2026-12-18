@@ -98,8 +98,10 @@
     font-size: clamp(40px, 6vw, 60px);
     line-height: 1;
   }
+  /* 36px on inner pages, a clear step below the 60px page title. The homepage's
+     section headings opt up to 48px via SectionHeading's `display` prop. */
   h2 {
-    font-size: clamp(30px, 4vw, 48px);
+    font-size: clamp(28px, 3.2vw, 36px);
     line-height: 1.05;
   }
   h3 {
