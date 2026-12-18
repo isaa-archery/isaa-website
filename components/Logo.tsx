@@ -29,7 +29,7 @@ export function LogoLockup({ onDark = false, className = "" }: { onDark?: boolea
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-3 rounded-sm ${onDark ? "text-white" : "text-green"} ${className}`}
+      className={`inline-flex min-h-[44px] items-center gap-3 rounded-sm ${onDark ? "text-white" : "text-green"} ${className}`}
       aria-label="Irish Student Archery Association, home"
     >
       <IsaaMark size={40} mono={onDark ? "white" : undefined} />
