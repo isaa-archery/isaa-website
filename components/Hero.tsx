@@ -2,8 +2,8 @@ import Image from "next/image";
 import { asset } from "@/lib/base-path";
 import { Button } from "@/components/Button";
 
-// Homepage hero: headline left, and on the right a World Archery target face with
-// two real ISAA photographs pinned to it like prints (above the headline on phones), with one sticker fact. The photos are
+// Homepage hero: headline left, and on the right a World Archery target face, its
+// gold left clear, with two real ISAA photographs pinned to opposite corners (above the headline on phones), with one sticker fact. The photos are
 // never tinted. Each print's caption sits bottom-right, clear of the print that
 // overlaps its left side. The sticker repeats a fact from the subhead, so it is
 // hidden from screen readers.
@@ -44,7 +44,7 @@ export function Hero({ title, subhead }: HeroProps) {
             viewBox="0 0 200 200"
             aria-hidden="true"
             focusable="false"
-            className="absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-[46%] -translate-y-1/2 md:h-[500px] md:w-[500px]"
+            className="absolute top-1/2 left-1/2 aspect-square h-auto w-[min(100%,300px)] -translate-x-1/2 -translate-y-1/2 md:w-[min(100%,500px)]"
           >
             {[
               ["#ffffff", "#13201a"],
@@ -62,27 +62,27 @@ export function Hero({ title, subhead }: HeroProps) {
             ))}
             <path d="M97 100h6M100 97v6" stroke="#13201a" strokeWidth="0.6" />
           </svg>
-          <figure className={`${print} top-0 right-1 h-[250px] w-[60%] rotate-3 animate-pin-in md:right-0 md:h-[420px] md:w-[min(360px,78%)]`}>
+          <figure className={`${print} top-0 right-1 h-[50%] w-[48%] rotate-3 animate-pin-in md:right-0`}>
             <span className="relative block h-full w-full overflow-hidden">
               <Image
                 src={asset("/photos/hero-full-draw.webp")}
                 alt="An archer in a costume hat at full draw during the ISAA Halloween Shoot, with targets in the background"
                 fill
                 priority
-                sizes="(min-width: 768px) 360px, 60vw"
+                sizes="(min-width: 768px) 260px, 48vw"
                 className="object-cover object-[30%_35%]"
               />
             </span>
             <figcaption className={caption}>Halloween Shoot</figcaption>
           </figure>
 
-          <figure className={`${print} bottom-0 left-1 z-10 h-[150px] w-[52%] -rotate-4 animate-pin-in [animation-delay:180ms] md:left-0 md:h-[250px] md:w-[min(300px,64%)]`}>
+          <figure className={`${print} bottom-0 left-1 z-10 h-[38%] w-[48%] -rotate-4 animate-pin-in [animation-delay:180ms] md:left-0`}>
             <span className="relative block h-full w-full overflow-hidden">
               <Image
                 src={asset("/photos/about-squad.webp")}
                 alt="A squad of student archers gathered on the shooting line at an ISAA intervarsity"
                 fill
-                sizes="(min-width: 768px) 300px, 52vw"
+                sizes="(min-width: 768px) 260px, 48vw"
                 className="object-cover object-center"
               />
             </span>
@@ -91,7 +91,7 @@ export function Hero({ title, subhead }: HeroProps) {
 
           <div
             aria-hidden="true"
-            className="absolute top-2 left-2 z-20 grid h-24 w-24 -rotate-10 animate-stamp [animation-delay:700ms] place-items-center rounded-full bg-lime p-3 text-center font-display text-[14px] leading-[1.05] font-extrabold text-ink md:top-auto md:bottom-[150px] md:-right-3 md:left-auto md:h-32 md:w-32 md:text-[17px]"
+            className="absolute top-2 left-2 z-20 grid h-24 w-24 -rotate-10 animate-stamp [animation-delay:700ms] place-items-center rounded-full bg-lime p-3 text-center font-display text-[14px] leading-[1.05] font-extrabold text-ink md:top-0 md:left-0 md:h-32 md:w-32 md:text-[17px]"
           >
             No experience needed
           </div>
