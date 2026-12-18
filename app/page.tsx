@@ -60,7 +60,7 @@ export default function HomePage() {
                 <li key={club.id}>
                   <Link
                     href={`/clubs#${club.id}`}
-                    className="inline-flex min-h-[48px] items-center rounded-full border-[1.5px] border-line px-5 text-[16px] font-medium text-ink transition-colors duration-[120ms] hover:border-green hover:bg-green hover:text-white"
+                    className="inline-flex min-h-[48px] items-center rounded-full border-[1.5px] border-line px-4 text-[15px] font-medium text-ink transition-colors sm:px-5 sm:text-[16px] duration-[120ms] hover:border-green hover:bg-green hover:text-white"
                   >
                     {club.institution}
                   </Link>
