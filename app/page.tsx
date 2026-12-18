@@ -47,11 +47,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <Hero
-        title={
-          <>
-            Archery for students, across the <mark>island of Ireland</mark>
-          </>
-        }
+        title="Archery for students, across the island of Ireland"
         subhead="Sixteen affiliated college and university clubs, open to every skill level."
       />
 
@@ -121,16 +117,16 @@ export default function HomePage() {
 
       <section className="pb-16 md:pb-24" aria-labelledby="getting-involved">
         <div className="container-site">
-          <div className="grid items-center gap-8 rounded-xl bg-ink p-6 text-white sm:p-10 md:grid-cols-2 md:gap-10 md:p-14">
+          <div className="grid items-center gap-8 rounded-xl bg-green-dark p-6 text-white sm:p-10 md:grid-cols-2 md:gap-10 md:p-14">
             <h2 id="getting-involved" className="text-white">
-              Never picked up a bow? <span className="text-lime">Good.</span>
+              Never picked up a bow? Good.
             </h2>
             <ol className="grid gap-3">
               {STEPS.map((step, i) => (
                 <li key={step.title}>
                   <Link
                     href={step.href}
-                    className="flex min-h-[64px] items-center gap-4 rounded-[18px] bg-ink-panel px-5 py-4 font-display text-[19px] leading-tight font-bold tracking-[-0.015em] transition-colors duration-[120ms] hover:bg-green-bright md:text-[22px]"
+                    className="flex min-h-[64px] items-center gap-4 rounded-[18px] bg-green px-5 py-4 font-display text-[19px] leading-tight font-bold tracking-[-0.015em] transition-colors duration-[120ms] hover:bg-green-bright md:text-[22px]"
                   >
                     <span
                       className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange text-[18px] text-ink"

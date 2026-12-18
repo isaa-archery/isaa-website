@@ -2,15 +2,14 @@ import Image from "next/image";
 import { asset } from "@/lib/base-path";
 import { Button } from "@/components/Button";
 
-// Homepage hero: headline left, two real ISAA photographs pinned up like prints on
-// the right (above the headline on phones), with one sticker fact. The photos are
+// Homepage hero: headline left, and on the right a World Archery target face with
+// two real ISAA photographs pinned to it like prints (above the headline on phones), with one sticker fact. The photos are
 // never tinted. Each print's caption sits bottom-right, clear of the print that
 // overlaps its left side. The sticker repeats a fact from the subhead, so it is
 // hidden from screen readers.
 
 type HeroProps = {
-  /** The headline. Wrap the phrase to highlight in <mark>. */
-  title: React.ReactNode;
+  title: string;
   subhead: string;
 };
 
@@ -24,7 +23,7 @@ export function Hero({ title, subhead }: HeroProps) {
         <div>
           <h1
             id="hero-heading"
-            className="text-[clamp(44px,6.2vw,72px)] leading-[0.95] [&_mark]:bg-transparent [&_mark]:bg-[linear-gradient(transparent_58%,var(--color-lime)_58%,var(--color-lime)_92%,transparent_92%)] [&_mark]:box-decoration-clone [&_mark]:px-1 [&_mark]:text-inherit"
+            className="text-[clamp(44px,6.2vw,72px)] leading-[0.95]"
           >
             {title}
           </h1>
@@ -40,7 +39,30 @@ export function Hero({ title, subhead }: HeroProps) {
         </div>
 
         <div className="relative order-first h-[310px] md:order-none md:h-[520px]">
-          <figure className={`${print} top-0 right-1 h-[250px] w-[60%] rotate-3 md:right-0 md:h-[420px] md:w-[min(360px,78%)]`}>
+          {/* Ten-zone target face in World Archery colours: white, black, blue, red, gold. */}
+          <svg
+            viewBox="0 0 200 200"
+            aria-hidden="true"
+            focusable="false"
+            className="absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-[46%] -translate-y-1/2 md:h-[500px] md:w-[500px]"
+          >
+            {[
+              ["#ffffff", "#13201a"],
+              ["#ffffff", "#13201a"],
+              ["#000000", "#ffffff"],
+              ["#000000", "#ffffff"],
+              ["#00a2e8", "#13201a"],
+              ["#00a2e8", "#13201a"],
+              ["#e8202a", "#13201a"],
+              ["#e8202a", "#13201a"],
+              ["#ffe14d", "#13201a"],
+              ["#ffe14d", "#13201a"],
+            ].map(([fill, stroke], i) => (
+              <circle key={i} cx="100" cy="100" r={99 - i * 9.9} fill={fill} stroke={stroke} strokeWidth="0.5" />
+            ))}
+            <path d="M97 100h6M100 97v6" stroke="#13201a" strokeWidth="0.6" />
+          </svg>
+          <figure className={`${print} top-0 right-1 h-[250px] w-[60%] rotate-3 animate-pin-in md:right-0 md:h-[420px] md:w-[min(360px,78%)]`}>
             <span className="relative block h-full w-full overflow-hidden">
               <Image
                 src={asset("/photos/hero-full-draw.webp")}
@@ -54,7 +76,7 @@ export function Hero({ title, subhead }: HeroProps) {
             <figcaption className={caption}>Halloween Shoot</figcaption>
           </figure>
 
-          <figure className={`${print} bottom-0 left-1 z-10 h-[150px] w-[52%] -rotate-4 md:left-0 md:h-[250px] md:w-[min(300px,64%)]`}>
+          <figure className={`${print} bottom-0 left-1 z-10 h-[150px] w-[52%] -rotate-4 animate-pin-in [animation-delay:180ms] md:left-0 md:h-[250px] md:w-[min(300px,64%)]`}>
             <span className="relative block h-full w-full overflow-hidden">
               <Image
                 src={asset("/photos/about-squad.webp")}
@@ -69,7 +91,7 @@ export function Hero({ title, subhead }: HeroProps) {
 
           <div
             aria-hidden="true"
-            className="absolute top-2 left-2 z-20 grid h-24 w-24 -rotate-10 place-items-center rounded-full bg-lime p-3 text-center font-display text-[14px] leading-[1.05] font-extrabold text-ink md:top-auto md:bottom-[150px] md:-right-3 md:left-auto md:h-32 md:w-32 md:text-[17px]"
+            className="absolute top-2 left-2 z-20 grid h-24 w-24 -rotate-10 animate-stamp [animation-delay:700ms] place-items-center rounded-full bg-lime p-3 text-center font-display text-[14px] leading-[1.05] font-extrabold text-ink md:top-auto md:bottom-[150px] md:-right-3 md:left-auto md:h-32 md:w-32 md:text-[17px]"
           >
             No experience needed
           </div>
