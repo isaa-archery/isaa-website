@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   // an about/ folder of payload files, and GitHub Pages serves the folder (a 404).
   // GitHub Pages redirects /about to /about/, so links without the slash still work.
   trailingSlash: true,
-  // Empty on isaa.archery.ie. Only set while the site is served from
+  // Empty on student.archery.ie. Only set while the site is served from
   // <org>.github.io/<repo>/, before the custom domain is connected.
   basePath: BASE_PATH,
   images: {

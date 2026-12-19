@@ -139,15 +139,15 @@ In rough order of value:
 4. **The word "Sixteen"** in the homepage hero subhead (`app/page.tsx`) is typed as a word because a sentence cannot start with a numeral. When the club count changes, change that word.
 5. **A proper vector logo.** The current one is traced from a raster; it is fine on screen but a redrawn version would be cleaner.
 
-## 8. Going live on isaa.archery.ie — the launch checklist
+## 8. Going live on student.archery.ie — the launch checklist
 
 1. All sixteen clubs have real contact details.
 2. Every `[VERIFY]` note has been answered and removed from the page files.
 3. Run the launch gate: with `NEXT_PUBLIC_SHOW_PLACEHOLDERS` **unset**, build the site and run `npm run check:launch`. It fails if any bracketed placeholder is still in the output. Do not launch on a failing check.
 4. In the repository's *Settings → Pages*, make sure the source is *GitHub Actions* and the latest run on the *Actions* tab has a green tick.
-5. Archery Ireland's DNS contact adds a CNAME record for `isaa.archery.ie` pointing at the organisation's `github.io` address, plus the TXT record from verifying the domain for the GitHub organisation. Step-by-step instructions are in the README, under *Custom domain*.
-6. Enter `isaa.archery.ie` as the custom domain in *Settings → Pages*, tick *Enforce HTTPS* once it is offered, and run the workflow again so link previews and the sitemap use the real address.
-7. Verify the site in Google Search Console and submit `https://isaa.archery.ie/sitemap.xml`.
+5. Archery Ireland's DNS contact replaces the old site's A record for `student.archery.ie` with a CNAME record pointing at the organisation's `github.io` address, plus the TXT record from verifying the domain for the GitHub organisation. Step-by-step instructions are in the README, under *Custom domain*.
+6. Enter `student.archery.ie` as the custom domain in *Settings → Pages*, tick *Enforce HTTPS* once it is offered, and run the workflow again so link previews and the sitemap use the real address.
+7. Verify the site in Google Search Console and submit `https://student.archery.ie/sitemap.xml`.
 8. Click every external link and every document download once, by hand.
 9. Ask every club to link the site from its Instagram bio and its students' union society page. Sixteen relevant links in the first week matter more than anything else for search.
 

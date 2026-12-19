@@ -1,6 +1,6 @@
 # ISAA website
 
-The website of the Irish Student Archery Association — `isaa.archery.ie`.
+The website of the Irish Student Archery Association — `student.archery.ie`.
 
 Next.js (App Router) + TypeScript + Tailwind CSS, exported as a static site and hosted on GitHub Pages. No CMS, no database, no analytics, no third-party scripts.
 
@@ -55,12 +55,12 @@ GitHub Pages, from [.github/workflows/pages.yml](.github/workflows/pages.yml). E
 
 **Address:** until a custom domain is connected the site is served at `https://<owner>.github.io/<repo>/`. The workflow reads that address from GitHub and passes it to the build as `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH`, so links, images and link previews work under the sub-path. Nothing needs setting by hand.
 
-**Custom domain (`isaa.archery.ie`):**
+**Custom domain (`student.archery.ie`):**
 
-1. Ask whoever runs Archery Ireland's DNS for a CNAME record: `isaa.archery.ie` → `<owner>.github.io`.
+1. Ask whoever runs Archery Ireland's DNS to replace the old site's A record for `student` with a CNAME record: `student.archery.ie` → `<owner>.github.io`. It has to be a DNS change, not a redirect, or visitors end up on the `github.io` address. The old site goes offline when this is done.
 2. Recommended first: verify the domain for the GitHub organisation (*Organisation settings → Pages → Add a domain*), which gives a TXT record to add at the same time. This stops anyone else's GitHub Pages site claiming the subdomain.
-3. In the repository *Settings → Pages → Custom domain*, enter `isaa.archery.ie`, save, and tick *Enforce HTTPS* once the certificate is issued (it can take up to an hour).
-4. Run the workflow again. The address it passes to the build is now `https://isaa.archery.ie` with no sub-path, and the old `github.io` address redirects there.
+3. Once the CNAME record is live (not before, or the `github.io` address starts sending visitors to the old site), go to the repository *Settings → Pages → Custom domain*, enter `student.archery.ie`, save, and tick *Enforce HTTPS* once the certificate is issued (it can take up to an hour).
+4. Run the workflow again. The address it passes to the build is now `https://student.archery.ie` with no sub-path, and the old `github.io` address redirects there.
 
 Files in `public/` are referenced with `asset()` from `lib/base-path.ts` wherever a plain `<a href>` or `next/image` uses them; `next/link` adds the base path by itself.
 

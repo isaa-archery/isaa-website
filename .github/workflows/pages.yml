@@ -34,7 +34,7 @@ jobs:
       - run: npm ci
 
       # Gives the address Pages serves from: https://<org>.github.io/<repo> before the
-      # custom domain is connected, https://isaa.archery.ie after.
+      # custom domain is connected, https://student.archery.ie after.
       - id: pages
         uses: actions/configure-pages@v5
 

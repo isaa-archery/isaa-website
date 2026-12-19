@@ -52,7 +52,7 @@ export const clubCount = clubs.length;
  *
  * - The GitHub Pages workflow sets `NEXT_PUBLIC_SITE_URL` to the address Pages is
  *   actually serving: https://<org>.github.io/<repo> before the custom domain is
- *   connected, https://isaa.archery.ie after. Shared links preview correctly either way.
+ *   connected, https://student.archery.ie after. Shared links preview correctly either way.
  * - Anywhere else (local builds, the launch-gate check) it is the real domain.
  */
 function resolveSiteUrl(): string {
